@@ -5,6 +5,9 @@
 | Disable Criminal Profile, this project's own work: `src/DisableCriminalProfile.cpp`, `src/build.ps1`, `DisableCriminalProfile.asi`, `DisableCriminalProfile.ini` and the documents | PolyForm Noncommercial License 1.0.0, below |
 | Material by others: the ViceHook SDK in `src/sdk` and the parts of it built into the `.asi`, and ViceHook's `NOTICE.md` | Their own licenses (ViceHook: MIT), in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) |
 
+**In short: Disable Criminal Profile is free and may not be sold.** You may not make a paid version of it, put it behind a
+paywall, or include it in anything paid. This also applies to changed versions. The license below has the full terms.
+
 Required Notice: Copyright (c) 2026 The Disable Criminal Profile authors
 
 ---
