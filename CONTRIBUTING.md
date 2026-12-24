@@ -23,6 +23,7 @@ which writes `DisableCriminalProfile.asi` in the main folder.
 - Leave the relationship between Jason and Lucia alone. It uses the same rule table as the Criminal Profile, so do not
   switch the profile off by clearing that table.
 - Give back what you change when ViceHook unloads the plugin.
+- The game runs its scripts on several threads. Change a script in memory with one write that is complete in itself.
 - Story mode only. Nothing that touches online play.
 - Do not change files in `src/sdk`. They are ViceHook's.
 - Add a line to [CHANGELOG.md](CHANGELOG.md).
@@ -37,6 +38,14 @@ These values at the top of the `.cpp` belong to build 1.0.2.1 and have to be fou
 | `kCharacters` | Where the game keeps the pointer to its table of characters |
 | `kJudge`, `kJudgeStart` | The function that decides what an act is worth, and its first bytes |
 | `kCount`, `kCountStart` | The function that changes the number, and its first bytes |
+| `kMessageText`, `kMessageTextStart` | The function that takes a text out of a popup a script sends, and its first bytes |
+| `kQueueMessage`, `kQueueMessageStart` | The function every popup goes through, and its first bytes |
+| `profilePopup` | Where each kind of popup keeps the label of its text |
+| `kTextTable` | The function table a text of the game starts with |
+| `kProfileLabels` | The labels of the texts about the profile. New ones can come with a new build |
+| `kMakeGraphic`, `kMakeGraphicStart` | The function that makes a graphic from its name, and its first bytes |
+| `kScripts` | Where the game keeps its list of scripts |
+| `pageEdits` | The places in the script `gamemodes` that show the profile on the Jason & Lucia page, what is there, and the jumps |
 
 Never remove the check of the build or of the first bytes. They keep the mod from changing the wrong place.
 
@@ -45,9 +54,11 @@ Never remove the check of the build or of the first bytes. They keep the mod fro
 There are no automatic tests in this folder. Try a change in the real game, with a copy of your save:
 
 1. Load a save. `ViceHook.log` should say `the profile is switched off`.
-2. Commit crimes as Jason and as Lucia. The Criminal Profile page should stay clean, with no notices about it.
-3. Load a save with a bad profile. It should go back to clean.
-4. Save, load again, and play a mission to see that nothing else changed.
+2. Commit crimes as Jason and as Lucia. No popup about the profile should come, and other popups still should.
+3. Open the Jason & Lucia page: no Criminal Profile row, and all other rows still there. Hold the button to switch character: no faces.
+4. Set `HideProfileUI=0` and restart: the row and the faces are back, at their clean level.
+5. Load a save with a bad profile. It should go back to clean.
+6. Save, load again, and play a mission to see that nothing else changed.
 
 Say in your change what you tried, and on which launcher and ViceHook version.
 
