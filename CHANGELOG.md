@@ -1,4 +1,21 @@
+[CHANGELOG.md](https://github.com/user-attachments/files/36845929/CHANGELOG.md)
 # Changelog
+
+## 1.0.2 (2026-12-26)
+
+### Fixed
+- With VISE the profile could still go up and down, and its popups still came, such as `Warning` and `Final warning`. VISE
+  does not put a plugin's functions in place of the game's, which everything but the per-frame reset needs. The mod now
+  does that itself when the mod loader does not.
+
+### Changed
+- The profile is locked at Professional: the game's scripts can no longer set another level or stage for Jason and Lucia
+  either.
+- The log says `locked at Professional`, and how many changes by scripts were refused.
+- The README says which folder and which log belong to VISE and which to ViceHook.
+
+### Kept
+- With ViceHook everything is put in place by ViceHook, as before.
 
 ## 1.0.1 (2026-12-24)
 
